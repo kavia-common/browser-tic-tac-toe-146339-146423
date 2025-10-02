@@ -1,2 +1,3 @@
-/* style.css */
+/* style.css - Slidev CSS bridge
+   Do not import theme directly in slides.md; use this intermediary file. */
 @import "./theme/custom.css";

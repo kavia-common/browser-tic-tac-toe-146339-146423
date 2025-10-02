@@ -1,53 +1,52 @@
 :root {
-  /* Core dark palette — neutral blue/purple accent */
-  --theme-bg-canvas: #1A1B1F;       /* dark charcoal canvas */
-  --theme-bg-elevated: #21222A;     /* cards/surfaces */
-  --theme-bg-elev-1: #21222A;
-  --theme-bg-elev-2: #282931;
-  --theme-bg-elev-3: #2F3039;
-  --theme-bg-sidebar: #161719;
+  /* Core dark palette — Ocean Professional */
+  --theme-bg-canvas: #0f172a;        /* slate-900 */
+  --theme-bg-elevated: #111827;      /* gray-900 */
+  --theme-bg-elev-1: #0b1220;
+  --theme-bg-elev-2: #111827;
+  --theme-bg-elev-3: #1f2937;
+  --theme-bg-sidebar: #0b1220;
 
-  --theme-text-primary: #F4F4F5;
-  --theme-text-secondary: #C9C9CF;
-  --theme-text-muted: #9C9CA3;
-  --theme-icon-muted: #8B8B92;
+  --theme-text-primary: #E5E7EB;     /* gray-200 */
+  --theme-text-secondary: #9CA3AF;   /* gray-400 */
+  --theme-text-muted: #6B7280;       /* gray-500 */
+  --theme-icon-muted: #6B7280;
 
-  --theme-border-subtle: #34353A;
-  --theme-border-strong: #43444A;
+  --theme-border-subtle: #1f2937;    /* gray-800 */
+  --theme-border-strong: #374151;    /* gray-700 */
 
-  /* Primary brand – Blue/Purple */
-  --theme-primary-600: #5B6FDB;
-  --theme-primary-500: #6B7FEB;
-  --theme-primary-400: #8B9FFB;
-  --theme-primary-300: #A8B7FF;
-  --theme-primary-200: #C8D1FF;
-  --theme-primary-50:  #EEF0FF;
+  /* Brand colors: primary blue, secondary amber, error red */
+  --theme-primary-600: #1D4ED8;  /* slightly darker blue */
+  --theme-primary-500: #2563EB;  /* blue-600 */
+  --theme-primary-400: #3B82F6;  /* blue-500 */
+  --theme-primary-300: #60A5FA;  /* blue-400 */
+  --theme-primary-200: #93C5FD;  /* blue-300 */
+  --theme-primary-50:  #EFF6FF;  /* blue-50 */
 
-  /* Accent aliases for backwards compatibility */
   --theme-accent: var(--theme-primary-500);
   --theme-accent-strong: var(--theme-primary-600);
 
   /* Semantic */
-  --theme-success: #40D79E;
-  --theme-warning: #FFC75A;
-  --theme-danger:  #FF6B6B;
-  --theme-info:    #6EB9FF;
+  --theme-success: #10B981; /* emerald-500 */
+  --theme-warning: #F59E0B; /* amber-500 */
+  --theme-danger:  #EF4444; /* red-500 */
+  --theme-info:    #3B82F6; /* blue-500 */
 
   /* Controls */
-  --theme-btn-primary-fg: #1A1B1F;
+  --theme-btn-primary-fg: #ffffff;
   --theme-btn-primary-bg: var(--theme-primary-500);
   --theme-btn-primary-hover: var(--theme-primary-600);
-  --theme-btn-primary-press: #4B5FCB;
-  --theme-btn-ghost-fg: var(--theme-text-secondary);
-  --theme-btn-ghost-hover-bg: var(--theme-bg-elev-2);
+  --theme-btn-primary-press: #1E40AF;
+  --theme-btn-ghost-fg: var(--theme-text-primary);
+  --theme-btn-ghost-hover-bg: color-mix(in oklab, var(--theme-primary-500) 8%, #0000);
   --theme-chip-bg: var(--theme-bg-elev-2);
   --theme-chip-fg: var(--theme-text-secondary);
   --theme-chip-active-bg: var(--theme-bg-elev-3);
   --theme-chip-active-fg: var(--theme-text-primary);
 
   /* Focus and overlays */
-  --theme-focus-ring: var(--theme-primary-400);
-  --theme-overlay-ambient: linear-gradient(180deg, rgba(107,127,235,0.18) 0%, rgba(0,0,0,0) 55%);
+  --theme-focus-ring: var(--theme-primary-300);
+  --theme-overlay-ambient: linear-gradient(180deg, rgba(37,99,235,0.18) 0%, rgba(0,0,0,0) 55%);
 
   /* Lines (generic fallbacks still supported) */
   --line-subtle: var(--theme-border-subtle);
@@ -64,16 +63,16 @@
   --text-inverted: #0D0F14;
   --text-link: var(--theme-primary-300);
 
-  /* Accent family retained for charts and cool highlights if needed */
+  /* Accent family retained for charts and highlights */
   --accent-primary: var(--theme-primary-500);
   --accent-primary-600: var(--theme-primary-600);
   --accent-primary-400: var(--theme-primary-400);
-  --accent-secondary: #17D1D4;
-  --accent-warm: #FF5C8A;
+  --accent-secondary: #F59E0B; /* amber secondary */
+  --accent-warm: #EF4444;      /* red for errors */
 
-  /* Gradients: primary brand */
+  /* Gradients */
   --grad-primary: linear-gradient(135deg, var(--theme-primary-600) 0%, var(--theme-primary-400) 50%, var(--theme-primary-300) 100%);
-  --grad-hero: radial-gradient(1200px 600px at 60% -10%, rgba(107,127,235,0.22) 0%, rgba(139,159,251,0.15) 35%, rgba(26,27,31,0) 70%);
+  --grad-hero: radial-gradient(1200px 600px at 60% -10%, rgba(37,99,235,0.22) 0%, rgba(59,130,246,0.14) 35%, rgba(15,23,42,0) 70%);
 }
 
 /* Base */
