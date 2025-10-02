@@ -31,7 +31,10 @@ css: |
     <div class="controls">
       <div class="scoreboard">
         <div class="score-card">
-          <div class="label">Player X</div>
+          <div class="label">
+            Player <span class="icon icon-x" aria-hidden="true">♞</span>
+            <span class="sr-only">Knight</span>
+          </div>
           <div class="value score-x">{{ state.score.X }}</div>
         </div>
         <div class="score-card">
@@ -39,7 +42,10 @@ css: |
           <div class="value score-t">{{ state.score.T }}</div>
         </div>
         <div class="score-card">
-          <div class="label">Player O</div>
+          <div class="label">
+            Player <span class="icon icon-o" aria-hidden="true">♛</span>
+            <span class="sr-only">Queen</span>
+          </div>
           <div class="value score-o">{{ state.score.O }}</div>
         </div>
       </div>
@@ -52,10 +58,26 @@ css: |
       <div class="status-row">
         <div v-if="state.winner" class="status-banner win" :class="state.winnerClass" :key="'w-'+state.statusKey">
           <span v-if="state.winner === 'T'">It’s a tie! 🤝</span>
-          <span v-else>Player {{ state.winner }} wins! 🏆</span>
+          <span v-else>
+            Player
+            <strong class="turn-indicator" :class="state.winnerClass">
+              <span v-if="state.winner === 'X'" class="icon icon-x" aria-hidden="true">♞</span>
+              <span v-else class="icon icon-o" aria-hidden="true">♛</span>
+              <span class="sr-only" v-if="state.winner === 'X'">Knight</span>
+              <span class="sr-only" v-else>Queen</span>
+            </strong>
+            wins! 🏆
+          </span>
         </div>
         <div v-else class="status-banner turn" :key="'t-'+state.statusKey">
-          <span>Turn: <strong class="turn-indicator" :class="state.turnClass">Player {{ state.current }}</strong></span>
+          <span>Turn:
+            <strong class="turn-indicator" :class="state.turnClass">
+              <span v-if="state.current === 'X'" class="icon icon-x" aria-hidden="true">♞</span>
+              <span v-else class="icon icon-o" aria-hidden="true">♛</span>
+              <span class="sr-only" v-if="state.current === 'X'">Knight</span>
+              <span class="sr-only" v-else>Queen</span>
+            </strong>
+          </span>
         </div>
       </div>
     </div>
@@ -218,4 +240,25 @@ Object.defineProperty(state, 'winnerClass', { get() { return winnerClass.value }
   .game-card { padding: 18px; }
   .scoreboard { grid-template-columns: 1fr; }
 }
+</style>
+
+<style scoped>
+/* Additional helpers for icons and accessibility within the page */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.icon {
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+  vertical-align: -2px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+.icon-x { color: #2563EB; }
+.icon-o { color: #F59E0B; }
 </style>

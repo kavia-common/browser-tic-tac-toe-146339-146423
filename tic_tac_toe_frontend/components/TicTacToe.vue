@@ -143,7 +143,20 @@ function onKeydownCell(e: KeyboardEvent, i: number) {
         @click="handleCellClick(i)"
         @keydown="onKeydownCell($event, i)"
       >
-        <span class="mark" :class="cell ? 'mark-show' : ''">{{ cell }}</span>
+        <!-- Use chess icons: X -> Knight ♞, O -> Queen ♛ -->
+        <span
+          class="mark"
+          :class="cell ? 'mark-show' : ''"
+          :aria-hidden="cell ? 'false' : 'true'"
+          :data-player="cell"
+        >
+          <template v-if="cell === 'X'">♞</template>
+          <template v-else-if="cell === 'O'">♛</template>
+        </span>
+        <span class="sr-only" v-if="cell">
+          <template v-if="cell === 'X'">Knight</template>
+          <template v-else>Queen</template>
+        </span>
       </button>
     </div>
   </div>
@@ -199,17 +212,30 @@ function onKeydownCell(e: KeyboardEvent, i: number) {
     0 0 0 2px var(--theme-bg-canvas),
     0 0 0 4px color-mix(in oklab, var(--blue) 40%, #ffffff10);
 }
+/* Visually hidden for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
 .mark {
-  font-size: 56px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  transform: scale(0.9);
+  font-size: 64px; /* bigger to fit chess glyphs nicely */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: translateY(1px) scale(0.9);
   opacity: 0;
-  transition: transform 160ms ease, opacity 160ms ease, color 160ms ease;
+  transition: transform 160ms ease, opacity 160ms ease, color 160ms ease, text-shadow 160ms ease;
   color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 .mark-show {
-  transform: scale(1);
+  transform: translateY(0) scale(1);
   opacity: 1;
 }
 .cell-x .mark {
